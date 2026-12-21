@@ -1,0 +1,287 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub - Student Record Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>StudentHub</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-page="students">
+                <span>♙</span> Students
+            </a>
+
+            <a href="#" class="nav-link" data-page="addStudent">
+                <span>＋</span> Add Student
+            </a>
+
+            <a href="#" class="nav-link" data-page="reports">
+                <span>▤</span> Reports & Data
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">RP</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Student Portal</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">
+                    Welcome! Manage your student records here.
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status">● System Online</span>
+                <div class="top-avatar">RP</div>
+            </div>
+        </header>
+
+        <section class="content" id="dashboard">
+
+            <!-- 1. DASHBOARD PAGE -->
+            <div id="dashboardPage" class="page-view active">
+
+                <div class="section-heading">
+                    <h2>Overview</h2>
+                    <p>Student performance at a glance</p>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-card blue">
+                        <div class="stat-top">
+                            <span>Total Students</span>
+                            <span class="stat-icon">♙</span>
+                        </div>
+                        <h2 id="totalStudents">0</h2>
+                        <small>Registered student records</small>
+                    </div>
+
+                    <div class="stat-card purple">
+                        <div class="stat-top">
+                            <span>Average Marks</span>
+                            <span class="stat-icon">▥</span>
+                        </div>
+                        <h2 id="averageMarks">0</h2>
+                        <small>Overall academic average</small>
+                    </div>
+
+                    <div class="stat-card green">
+                        <div class="stat-top">
+                            <span>Highest Marks</span>
+                            <span class="stat-icon">★</span>
+                        </div>
+                        <h2 id="highestMarks">0</h2>
+                        <small>Highest student score</small>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+                    <h2>Welcome to StudentHub!</h2>
+                    <p>
+                        Manage student information, monitor academic
+                        performance and organise student records
+                        through this dashboard.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 2. STUDENTS PAGE -->
+            <div id="studentsPage" class="page-view">
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Student Records</h2>
+                            <p>View and manage all registered students.</p>
+                        </div>
+                        <span class="record-label">Student Database</span>
+                    </div>
+
+                    <div class="search-row">
+
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input type="text" id="searchInput"
+                            placeholder="Search by student name or subject...">
+                        </div>
+
+                        <button id="resetButton" class="reset-btn">
+                            ↻ Reset Data
+                        </button>
+
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>STUDENT NAME</th>
+                                    <th>SUBJECT</th>
+                                    <th>MARKS</th>
+                                    <th>GRADE</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentTable"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="emptyMessage" class="empty-message">
+                        No student records found.
+                    </p>
+
+                </section>
+
+            </div>
+
+
+            <!-- 3. ADD STUDENT PAGE -->
+            <div id="addStudentPage" class="page-view">
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Register New Student</h2>
+                            <p>Enter the student details below.</p>
+                        </div>
+                        <span class="heading-icon">＋</span>
+                    </div>
+
+                    <form id="studentForm">
+
+                        <div class="form-group">
+                            <label for="studentName">Student Name</label>
+                            <input type="text" id="studentName"
+                            placeholder="Enter student name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentSubject">Subject</label>
+                            <input type="text" id="studentSubject"
+                            placeholder="Enter subject" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentMark">Marks (0-100)</label>
+                            <input type="number" id="studentMark"
+                            placeholder="Enter marks"
+                            min="0" max="100" required>
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            + Add Student
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+
+            <!-- 4. REPORTS AND DATA PAGE -->
+            <div id="reportsPage" class="page-view">
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Reports & Data Management</h2>
+                            <p>Import and export student records using JSON.</p>
+                        </div>
+                        <span class="heading-icon">⇅</span>
+                    </div>
+
+                    <div class="file-area">
+
+                        <div class="file-info">
+                            <strong>Student Data Backup</strong>
+                            <p>Save or restore your student records.</p>
+                        </div>
+
+                        <div class="file-buttons">
+
+                            <button id="exportButton" class="export-btn">
+                                ↓ Export JSON
+                            </button>
+
+                            <label for="importFile" class="import-btn">
+                                ↑ Import JSON
+                            </label>
+
+                            <input type="file" id="importFile"
+                            accept=".json,application/json" hidden>
+
+                        </div>
+
+                    </div>
+
+                    <p id="message"></p>
+
+                </section>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer>
+                StudentHub | JavaScript Experiment Lab
+                <span>Developed using HTML, CSS & JavaScript</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
